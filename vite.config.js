@@ -3,5 +3,5 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
-  base: '/Front-End-Task3/',
+  base: '/Front-End-Task7/',
 })
