@@ -1,18 +1,17 @@
-import { Bell, Search, Menu } from "lucide-react";
+import { Bell, Search, MoreVertical, X } from "lucide-react";
 
-const TopBar = ({ onMenuClick }) => {
+const TopBar = ({ isMenuOpen, onToggleMenu }) => {
   return (
     <div className="flex items-center justify-between md:justify-end gap-3 sm:gap-4 w-full">
-      {onMenuClick && (
-        <button
-          type="button"
-          onClick={onMenuClick}
-          aria-label="Open menu"
-          className="md:hidden p-2 rounded-lg bg-white text-gray-600 hover:text-gray-900 shadow-sm"
-        >
-          <Menu size={20} />
-        </button>
-      )}
+      {/* زر الثلاث نقاط / الإكس على اليسار للموبايل فقط */}
+      <button
+        type="button"
+        onClick={onToggleMenu}
+        aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+        className="md:hidden p-2 rounded-lg bg-white text-gray-700 hover:bg-gray-100 shadow-sm shrink-0 transition"
+      >
+        {isMenuOpen ? <X size={20} /> : <MoreVertical size={20} />}
+      </button>
 
       <div className="flex items-center justify-end gap-3 sm:gap-4 flex-1 md:flex-initial">
         <button

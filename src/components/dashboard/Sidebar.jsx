@@ -14,6 +14,7 @@ import {
 const Sidebar = ({ onLogout, isOpen = false, onClose }) => {
   return (
     <>
+      {/* خلفية شفافة معتمة عند فتح القائمة على الموبايل */}
       {isOpen && (
         <div
           onClick={onClose}
@@ -31,16 +32,15 @@ const Sidebar = ({ onLogout, isOpen = false, onClose }) => {
             <div className="flex items-center gap-2">
               <span className="text-[#0066FF] text-2xl">V</span> CAR RENT
             </div>
-            {onClose && (
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label="Close menu"
-                className="md:hidden text-gray-400 hover:text-white p-1"
-              >
-                <X size={20} />
-              </button>
-            )}
+            {/* زر إكس داخل القائمة أيضاً لسهولة الإغلاق */}
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close menu"
+              className="md:hidden text-gray-400 hover:text-white p-1"
+            >
+              <X size={20} />
+            </button>
           </div>
 
           <nav className="space-y-2 text-sm">
